@@ -23,15 +23,16 @@ public class GlobeCountryPicker : MonoBehaviour
     [SerializeField] private Camera mainCamera;
 
     [Header("UI Selection Panel")]
-    [SerializeField] private GameObject selectionPanel;     // Twój prostokąt na dole ekranu
-    [SerializeField] private Image countryFlagImage;        // Komponent Image wyświetlający flagę
-    [SerializeField] private TMP_Text countryNameText;      // Komponent TextMeshPro z nazwą kraju nad flagą
+    [SerializeField] private GameObject selectionPanel;     // Prostokąt na dole ekranu
+    [SerializeField] private Image countryFlagImage;        // Komponent Image z flagą
+    [SerializeField] private TMP_Text countryNameText;      // Komponent TextMeshPro z nazwą kraju
 
     [Header("Country List")]
     [SerializeField] private List<CountryData> countries = new List<CountryData>();
 
     private FlatMapController flatMapController;
     private Vector2 mouseDownPos;
+    private CountryData selectedCountry;
 
     void Awake()
     {
@@ -39,9 +40,7 @@ public class GlobeCountryPicker : MonoBehaviour
         if (TryGetComponent<Renderer>(out var rend))
             globeMaterial = rend.material;
 
-        // Ukrywamy prostokąt na starcie sceny
-        if (selectionPanel != null)
-            selectionPanel.SetActive(false);
+        DeselectCountry();
     }
 
     void Update()
@@ -83,11 +82,15 @@ public class GlobeCountryPicker : MonoBehaviour
 
                 if (matchedCountry != null && matchedCountry.isPlayable)
                 {
-                    globeMaterial.SetColor("_SelectedColor", hoveredColor);
-                    UpdateSelectionUI(matchedCountry);
-
-                    if (flatMapController != null)
-                        flatMapController.FocusOnWorldPoint(hit.point);
+                    // Ponowne kliknięcie tego samego kraju odznacza go i chowa UI
+                    if (selectedCountry == matchedCountry)
+                    {
+                        DeselectCountry();
+                    }
+                    else
+                    {
+                        SelectCountry(matchedCountry, hoveredColor, hit.point);
+                    }
                 }
             }
         }
@@ -97,8 +100,13 @@ public class GlobeCountryPicker : MonoBehaviour
         }
     }
 
-    private void UpdateSelectionUI(CountryData country)
+    private void SelectCountry(CountryData country, Color shaderColor, Vector3 hitPoint)
     {
+        selectedCountry = country;
+
+        if (globeMaterial != null)
+            globeMaterial.SetColor("_SelectedColor", shaderColor);
+
         if (selectionPanel != null)
             selectionPanel.SetActive(true);
 
@@ -109,8 +117,22 @@ public class GlobeCountryPicker : MonoBehaviour
         {
             countryFlagImage.sprite = country.flag;
             countryFlagImage.enabled = country.flag != null;
-            countryFlagImage.preserveAspect = true; // Zapobiega rozciągnięciu proporcji flagi
+            countryFlagImage.preserveAspect = true;
         }
+
+        if (flatMapController != null)
+            flatMapController.FocusOnWorldPoint(hitPoint);
+    }
+
+    public void DeselectCountry()
+    {
+        selectedCountry = null;
+
+        if (globeMaterial != null)
+            globeMaterial.SetColor("_SelectedColor", Color.black);
+
+        if (selectionPanel != null)
+            selectionPanel.SetActive(false);
     }
 
     private CountryData FindCountryByColor(Color target)
