@@ -23,9 +23,9 @@ public class GlobeCountryPicker : MonoBehaviour
     [SerializeField] private Camera mainCamera;
 
     [Header("UI Selection Panel")]
-    [SerializeField] private GameObject selectionPanel;     // Prostokąt na dole ekranu
-    [SerializeField] private Image countryFlagImage;        // Komponent Image z flagą
-    [SerializeField] private TMP_Text countryNameText;      // Komponent TextMeshPro z nazwą kraju
+    [SerializeField] private GameObject selectionPanel;
+    [SerializeField] private Image countryFlagImage;
+    [SerializeField] private TMP_Text countryNameText;
 
     [Header("Country List")]
     [SerializeField] private List<CountryData> countries = new List<CountryData>();
