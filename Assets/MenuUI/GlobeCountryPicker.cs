@@ -23,26 +23,26 @@ public class GlobeCountryPicker : MonoBehaviour
     [Header("Country List")]
     [SerializeField] private List<CountryData> countries = new List<CountryData>();
 
-    private GlobeController globeController;
+    private FlatMapController flatMapController;
     private Vector2 mouseDownPos;
 
     void Awake()
     {
-        globeController = GetComponent<GlobeController>();
+        flatMapController = GetComponent<FlatMapController>();
         if (TryGetComponent<Renderer>(out var rend))
-            globeMaterial = rend.material; // Gwarantuje modyfikację aktywnego materiału na kuli
+            globeMaterial = rend.material;
     }
 
     void Update()
     {
-        if (Mouse.current == null || mainCamera == null) return;
+        if (Mouse.current == null || mainCamera == null || idMapTexture == null) return;
         if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
             mouseDownPos = Mouse.current.position.ReadValue();
 
         Ray ray = mainCamera.ScreenPointToRay(Mouse.current.position.ReadValue());
-        if (Physics.Raycast(ray, out RaycastHit hit) && hit.transform == transform)
+        if (Physics.Raycast(ray, out RaycastHit hit) && (hit.transform == transform || hit.transform.IsChildOf(transform)))
         {
             Vector2 uv = hit.textureCoord;
             int px = Mathf.Clamp(Mathf.FloorToInt(uv.x * idMapTexture.width), 0, idMapTexture.width - 1);
@@ -51,15 +51,11 @@ public class GlobeCountryPicker : MonoBehaviour
 
             if (hoveredColor.r + hoveredColor.g + hoveredColor.b < 0.015f)
             {
-                globeMaterial.SetVector("_HoverColor", Vector4.zero);
+                globeMaterial.SetColor("_HoverColor", Color.black);
                 return;
             }
 
             CountryData matchedCountry = FindCountryByColor(hoveredColor);
-
-            Color gpuColor = (QualitySettings.activeColorSpace == ColorSpace.Linear && idMapTexture.isDataSRGB)
-                ? hoveredColor.linear
-                : hoveredColor;
 
             if (matchedCountry != null && matchedCountry.isPlayable)
                 globeMaterial.SetColor("_HoverColor", hoveredColor);
@@ -78,14 +74,14 @@ public class GlobeCountryPicker : MonoBehaviour
                 {
                     globeMaterial.SetColor("_SelectedColor", hoveredColor);
 
-                    if (globeController != null)
-                        globeController.FocusOnPoint(transform.InverseTransformPoint(hit.point));
+                    if (flatMapController != null)
+                        flatMapController.FocusOnWorldPoint(hit.point);
                 }
             }
         }
         else
         {
-            globeMaterial.SetVector("_HoverColor", Vector4.zero);
+            globeMaterial.SetColor("_HoverColor", Color.black);
         }
     }
 
@@ -98,7 +94,7 @@ public class GlobeCountryPicker : MonoBehaviour
                 new Vector3(target.r, target.g, target.b)
             );
 
-            if (diff < 0.03f)
+            if (diff < 0.015f)
                 return country;
         }
         return null;
