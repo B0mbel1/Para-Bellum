@@ -479,7 +479,7 @@ MonoBehaviour:
   clickScale: 0.94
   hoverOffsetX: -12
   speed: 15
-  audioSource: {fileID: 0}
+  audioSource: {fileID: 1056720308}
   hoverSound: {fileID: 8300000, guid: e4f18a115196a6e49a61bf239d78596d, type: 3}
   clickSound: {fileID: 8300000, guid: 5974ee10e0347484586f222df72d97ec, type: 3}
 --- !u!114 &775589033
