@@ -1421,7 +1421,7 @@ MonoBehaviour:
     idColor: {r: 0.4, g: 0.45882353, b: 0.78431374, a: 1}
     isPlayable: 1
     description: 
-    flag: {fileID: 0}
+    flag: {fileID: -3330291863257015420, guid: fe8945b99cae3b841ab809e4328383bc, type: 3}
 --- !u!1 &2059221753
 GameObject:
   m_ObjectHideFlags: 0
