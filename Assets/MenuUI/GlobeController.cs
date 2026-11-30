@@ -73,8 +73,6 @@ public class FlatMapController : MonoBehaviour
         HandlePan();
         WrapAndClampCamera();
 
-        // Gdy przeciągamy myszą, oś X i Y podążają 1:1 za kursorem (zero opóźnienia i zero drgań),
-        // natomiast przybliżanie (Z) oraz najazd na kraj (Focus) pozostają płynnie wygładzone
         if (isDragging)
         {
             float smoothZ = Mathf.Lerp(mainCamera.transform.position.z, targetCameraPos.z, Time.deltaTime * smoothSpeed);
