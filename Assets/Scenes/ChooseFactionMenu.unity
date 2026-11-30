@@ -1583,11 +1583,11 @@ RectTransform:
   - {fileID: 839608425}
   m_Father: {fileID: 1780565804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -753, y: -393}
-  m_SizeDelta: {x: 379.4727, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 40, y: 40}
+  m_SizeDelta: {x: 379.47266, y: 100}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &2082728195
 GameObject:
   m_ObjectHideFlags: 0
@@ -1624,11 +1624,11 @@ RectTransform:
   - {fileID: 1374643336}
   m_Father: {fileID: 1780565804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 749, y: -378}
-  m_SizeDelta: {x: 379.4727, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0}
+  m_AnchorMax: {x: 1, y: 0}
+  m_AnchoredPosition: {x: -40, y: 40}
+  m_SizeDelta: {x: 379.47266, y: 100}
+  m_Pivot: {x: 1, y: 0}
 --- !u!114 &2082728197
 MonoBehaviour:
   m_ObjectHideFlags: 0
