@@ -1273,6 +1273,7 @@ GameObject:
   - component: {fileID: 1907959596}
   - component: {fileID: 1907959601}
   - component: {fileID: 1907959600}
+  - component: {fileID: 1907959602}
   m_Layer: 0
   m_Name: Map
   m_TagString: Untagged
@@ -1411,17 +1412,123 @@ MonoBehaviour:
   selectionPanel: {fileID: 747560837}
   countryFlagImage: {fileID: 95532108}
   countryNameText: {fileID: 74052331}
+  sfxSource: {fileID: 1120266293}
+  defaultSelectSound: {fileID: 8300000, guid: 5974ee10e0347484586f222df72d97ec, type: 3}
+  deselectSound: {fileID: 8300000, guid: 5974ee10e0347484586f222df72d97ec, type: 3}
+  deselectPitch: 0.7
+  deselectVolume: 0.6
+  hoverSound: {fileID: 8300000, guid: e4f18a115196a6e49a61bf239d78596d, type: 3}
+  hoverVolume: 0.5
   countries:
   - countryName: Poland
     idColor: {r: 0.105882354, g: 0.047058824, b: 0.40392157, a: 1}
     isPlayable: 1
     description: 
     flag: {fileID: -6143214795098639987, guid: b1b3d1424a3007c43b953ef957b7206e, type: 3}
+    countrySelectSound: {fileID: 0}
   - countryName: France
     idColor: {r: 0.4, g: 0.45882353, b: 0.78431374, a: 1}
     isPlayable: 1
     description: 
     flag: {fileID: -3330291863257015420, guid: fe8945b99cae3b841ab809e4328383bc, type: 3}
+    countrySelectSound: {fileID: 0}
+--- !u!82 &1907959602
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907959595}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2059221753
 GameObject:
   m_ObjectHideFlags: 0

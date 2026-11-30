@@ -13,8 +13,10 @@ public class CountryData
     public bool isPlayable = true;
     [TextArea] public string description;
     public Sprite flag;
+    public AudioClip countrySelectSound;
 }
 
+[RequireComponent(typeof(AudioSource))]
 public class GlobeCountryPicker : MonoBehaviour
 {
     [Header("Map settings")]
@@ -27,12 +29,25 @@ public class GlobeCountryPicker : MonoBehaviour
     [SerializeField] private Image countryFlagImage;
     [SerializeField] private TMP_Text countryNameText;
 
+    [Header("Audio Settings")]
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip defaultSelectSound;
+    [SerializeField] private AudioClip deselectSound;
+    [Range(0.5f, 1.5f)]
+    [SerializeField] private float deselectPitch = 0.7f;
+    [SerializeField] private float deselectVolume = 0.6f;
+
+    [SerializeField] private AudioClip hoverSound;
+    [Range(0f, 1f)]
+    [SerializeField] private float hoverVolume = 0.5f;
+
     [Header("Country List")]
     [SerializeField] private List<CountryData> countries = new List<CountryData>();
 
     private FlatMapController flatMapController;
     private Vector2 mouseDownPos;
     private CountryData selectedCountry;
+    private CountryData lastHoveredCountry;
 
     void Awake()
     {
@@ -40,7 +55,14 @@ public class GlobeCountryPicker : MonoBehaviour
         if (TryGetComponent<Renderer>(out var rend))
             globeMaterial = rend.material;
 
-        DeselectCountry();
+        if (sfxSource == null)
+            sfxSource = GetComponent<AudioSource>();
+
+        sfxSource.playOnAwake = false;
+        sfxSource.loop = false;
+        sfxSource.spatialBlend = 0f;
+
+        DeselectCountry(playSound: false);
     }
 
     void Update()
@@ -62,30 +84,42 @@ public class GlobeCountryPicker : MonoBehaviour
             if (hoveredColor.r + hoveredColor.g + hoveredColor.b < 0.015f)
             {
                 globeMaterial.SetColor("_HoverColor", Color.black);
+                lastHoveredCountry = null;
                 return;
             }
 
             CountryData matchedCountry = FindCountryByColor(hoveredColor);
 
             if (matchedCountry != null && matchedCountry.isPlayable)
+            {
                 globeMaterial.SetColor("_HoverColor", hoveredColor);
+
+                if (matchedCountry != lastHoveredCountry)
+                {
+                    lastHoveredCountry = matchedCountry;
+                    if (hoverSound != null && sfxSource != null)
+                    {
+                        sfxSource.pitch = 1.0f;
+                        sfxSource.PlayOneShot(hoverSound, hoverVolume);
+                    }
+                }
+            }
             else
+            {
                 globeMaterial.SetColor("_HoverColor", Color.black);
+                lastHoveredCountry = null;
+            }
 
             if (Mouse.current.leftButton.wasReleasedThisFrame)
             {
                 float dragDistance = Vector2.Distance(mouseDownPos, Mouse.current.position.ReadValue());
                 if (dragDistance > 6f) return;
 
-                Color32 c32 = hoveredColor;
-                Debug.Log($"Clicked pixel RGB({c32.r}, {c32.g}, {c32.b}) | Country on the list: {(matchedCountry != null ? matchedCountry.countryName : "Brak")}");
-
                 if (matchedCountry != null && matchedCountry.isPlayable)
                 {
-                    // Ponowne kliknięcie tego samego kraju odznacza go i chowa UI
                     if (selectedCountry == matchedCountry)
                     {
-                        DeselectCountry();
+                        DeselectCountry(playSound: true);
                     }
                     else
                     {
@@ -97,6 +131,7 @@ public class GlobeCountryPicker : MonoBehaviour
         else
         {
             globeMaterial.SetColor("_HoverColor", Color.black);
+            lastHoveredCountry = null;
         }
     }
 
@@ -120,11 +155,18 @@ public class GlobeCountryPicker : MonoBehaviour
             countryFlagImage.preserveAspect = true;
         }
 
+        AudioClip clipToPlay = country.countrySelectSound != null ? country.countrySelectSound : defaultSelectSound;
+        if (clipToPlay != null && sfxSource != null)
+        {
+            sfxSource.pitch = 1.0f; 
+            sfxSource.PlayOneShot(clipToPlay, 1.0f);
+        }
+
         if (flatMapController != null)
             flatMapController.FocusOnWorldPoint(hitPoint);
     }
 
-    public void DeselectCountry()
+    public void DeselectCountry(bool playSound = false)
     {
         selectedCountry = null;
 
@@ -133,6 +175,12 @@ public class GlobeCountryPicker : MonoBehaviour
 
         if (selectionPanel != null)
             selectionPanel.SetActive(false);
+
+        if (playSound && deselectSound != null && sfxSource != null)
+        {
+            sfxSource.pitch = deselectPitch;
+            sfxSource.PlayOneShot(deselectSound, deselectVolume);
+        }
     }
 
     private CountryData FindCountryByColor(Color target)
