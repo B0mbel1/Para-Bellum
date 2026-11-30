@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using TMPro;
 
 [System.Serializable]
 public class CountryData
@@ -20,6 +22,11 @@ public class GlobeCountryPicker : MonoBehaviour
     [SerializeField] private Material globeMaterial;
     [SerializeField] private Camera mainCamera;
 
+    [Header("UI Selection Panel")]
+    [SerializeField] private GameObject selectionPanel;     // Twój prostokąt na dole ekranu
+    [SerializeField] private Image countryFlagImage;        // Komponent Image wyświetlający flagę
+    [SerializeField] private TMP_Text countryNameText;      // Komponent TextMeshPro z nazwą kraju nad flagą
+
     [Header("Country List")]
     [SerializeField] private List<CountryData> countries = new List<CountryData>();
 
@@ -31,6 +38,10 @@ public class GlobeCountryPicker : MonoBehaviour
         flatMapController = GetComponent<FlatMapController>();
         if (TryGetComponent<Renderer>(out var rend))
             globeMaterial = rend.material;
+
+        // Ukrywamy prostokąt na starcie sceny
+        if (selectionPanel != null)
+            selectionPanel.SetActive(false);
     }
 
     void Update()
@@ -73,6 +84,7 @@ public class GlobeCountryPicker : MonoBehaviour
                 if (matchedCountry != null && matchedCountry.isPlayable)
                 {
                     globeMaterial.SetColor("_SelectedColor", hoveredColor);
+                    UpdateSelectionUI(matchedCountry);
 
                     if (flatMapController != null)
                         flatMapController.FocusOnWorldPoint(hit.point);
@@ -82,6 +94,22 @@ public class GlobeCountryPicker : MonoBehaviour
         else
         {
             globeMaterial.SetColor("_HoverColor", Color.black);
+        }
+    }
+
+    private void UpdateSelectionUI(CountryData country)
+    {
+        if (selectionPanel != null)
+            selectionPanel.SetActive(true);
+
+        if (countryNameText != null)
+            countryNameText.text = country.countryName;
+
+        if (countryFlagImage != null)
+        {
+            countryFlagImage.sprite = country.flag;
+            countryFlagImage.enabled = country.flag != null;
+            countryFlagImage.preserveAspect = true; // Zapobiega rozciągnięciu proporcji flagi
         }
     }
 
